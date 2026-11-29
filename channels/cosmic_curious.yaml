@@ -47,7 +47,7 @@ use_varied_pacing: true
 use_retention_gate: true # Enabled based on performance audit
 trend_subreddit: "space"
 upload_time_utc: "13:30" # long-form upload time
-longform_interval_days: 2 # every other day, not daily (only used when longform_enabled)
+longform_interval_days: 1 # every other day, not daily (only used when longform_enabled)
 # Paused Oct 2026: 13 long-form videos earned 133 views in total (median 2),
 # and every long-form run also consumed the day's #1 ranked topic. Re-enable
 # (true) once Shorts reach a steady audience.
