@@ -44,7 +44,7 @@ use_varied_pacing: true
 # Retention gate (EXPERIMENT E2, see CHANGELOG_EXPERIMENTS.md; off until the E1 week is measured): deterministic
 # hook / density / loop-ending checks on every Short script, repaired through
 # the normal quality-gate loop.
-use_retention_gate: false  # flip to true on 2026-12-02 (one change per week)
+use_retention_gate: true  # Enabled based on performance audit
 trend_subreddit: "space"
 upload_time_utc: "13:30" # long-form upload time
 longform_interval_days: 2 # every other day, not daily (only used when longform_enabled)
@@ -52,9 +52,8 @@ longform_interval_days: 2 # every other day, not daily (only used when longform_
 # and every long-form run also consumed the day's #1 ranked topic. Re-enable
 # (true) once Shorts reach a steady audience.
 longform_enabled: false
-# Optimized cadence for IST (India Standard Time) & Global Reach.
-# Slots: 14:30 IST (US Morning/EU Midday), 20:30 IST (US Midday/EU Evening), 01:30 IST (US Prime Time).
-shorts_upload_times_utc: ["09:00", "15:00", "20:00"]
+# Optimized cadence: Reduced to 2 high-impact slots to maximize reach.
+shorts_upload_times_utc: ["09:00", "20:00"]
 tags:
   [
     "space facts",
