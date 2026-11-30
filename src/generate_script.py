@@ -686,10 +686,12 @@ SCRIPT:
         max_tokens,
     )
 
+    from src.advanced_pipeline_upgrades import apply_semantic_loop
     result = _parse_titled_response(
         response.text,
         fallback_topic=topic,
     )
+    result["script"] = apply_semantic_loop(result["script"])
 
     result["title"] = (
         result["title"]
