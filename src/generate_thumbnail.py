@@ -201,10 +201,23 @@ def generate_thumbnail(
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
         with tempfile.TemporaryDirectory() as tmp:
+            # Frame selection or AI Background generation
             grab_time = _pick_best_frame_time(video_path, duration, Path(tmp))
 
+            # Try to integrate AI thumbnail background generation if requested
+            ai_bg_path = Path(tmp) / "ai_bg.jpg"
+            try:
+                from src.ai_thumbnail_generator import generate_ai_thumbnail_background
+                generate_ai_thumbnail_background(title, str(ai_bg_path))
+                if ai_bg_path.exists():
+                    bg_input = str(ai_bg_path)
+                else:
+                    bg_input = video_path
+            except Exception:
+                bg_input = video_path
+
             subprocess.run([
-                "ffmpeg", "-y", "-ss", str(grab_time), "-i", video_path,
+                "ffmpeg", "-y", "-ss", str(grab_time) if bg_input == video_path else "0", "-i", bg_input,
                 "-vframes", "1",
                 "-vf", f"scale={width}:{height}:force_original_aspect_ratio=increase,"
                        f"crop={width}:{height},subtitles='{escaped_ass_path}'",
